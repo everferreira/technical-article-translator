@@ -1,5 +1,7 @@
 # 🌐 Tradutor de Artigos Técnicos
 
+> **Este sistema ajuda** desenvolvedores e estudantes de tecnologia a **traduzir artigos técnicos** preservando código, termos e formatação, **sem perder a precisão técnica nem quebrar blocos de código**.
+
 [![▶ Teste Online](https://img.shields.io/badge/▶_Teste_Online-58a6ff?style=for-the-badge&logo=github&logoColor=white&labelColor=58a6ff&color=white)](https://everferreira.github.io/technical-article-translator/)
 [![Python](https://img.shields.io/badge/Python-3.12+-3572A5?logo=python)](https://python.org)
 [![C#](https://img.shields.io/badge/C%23-.NET-8136b3?logo=dotnet)](https://dotnet.microsoft.com)
@@ -170,6 +172,17 @@ cd python
 pip install -r requirements.txt
 uvicorn api:app --host 0.0.0.0 --port 8080
 ```
+
+---
+
+## 🧠 Decisões Técnicas
+
+| Problema | Decisão | Resultado |
+|---|---|---|
+| Tradutores comuns quebravam blocos de código e termos técnicos | Criei um sistema de placeholders: extraio código/termos antes da tradução e restauro depois | Código, API, Docker — tudo preservado; só o texto ao redor é traduzido |
+| Precisava de 3 plataformas (Web, Python, C#) sem duplicar lógica | Centralizei a lista de ~150 termos técnicos e o regex de extração num módulo compartilhado, portado para JS e C# a partir da versão Python | 3 implementações com o mesmo comportamento — correção num lugar reflete em todos |
+| MyMemory API tem limite de requisições por IP | Adicionei fallback automático: se MyMemory falha, a engine tenta Google Translate (via deep-translator no Python) | Tradução nunca falha em modo CLI — resiliência transparente |
+| Dark theme da interface web perdia contraste em telas claras | Usei `prefers-color-scheme` media query com fallback para tema neutro | Acessível em qualquer luminosidade sem forçar um tema específico |
 
 ---
 
